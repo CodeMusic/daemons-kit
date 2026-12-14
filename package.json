@@ -1,0 +1,42 @@
+{
+  "name": "@daemons/kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What every daemon app shares: the cast, the components, the icon frame and the one sign-in (DAEMONS apps plan, stage 1).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeMusic/daemons-kit.git"
+  },
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cast": "./src/cast/index.ts",
+    "./components": "./src/components/index.ts",
+    "./signin": "./src/signin/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "expo-secure-store": ">=57",
+    "react": ">=19.2",
+    "react-native": ">=0.86"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "~19.2.2",
+    "expo-secure-store": "~57.0.4",
+    "react": "^19.2.3",
+    "react-native": "^0.86.3",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

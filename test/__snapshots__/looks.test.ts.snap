@@ -1,0 +1,206 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > callow 1`] = `
+{
+  "band": "#56bebe",
+  "corner": 229,
+  "face": 255,
+  "field": "#56bebe",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "CALLOW SCHOOL",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > comms 1`] = `
+{
+  "band": "#ce4646",
+  "corner": 229,
+  "face": 16,
+  "field": "#c6bca8",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "COMMS",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > companion 1`] = `
+{
+  "band": "#5c9e60",
+  "corner": 229,
+  "face": 1,
+  "field": "#5c9e60",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "DAEMONS COMPANION",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > daebook 1`] = `
+{
+  "band": "#ce4646",
+  "corner": 229,
+  "face": 7,
+  "field": "#ce4646",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "DAEBOOK",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > praxis 1`] = `
+{
+  "band": "#de9e2e",
+  "corner": 229,
+  "face": 58,
+  "field": "#de9e2e",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "PRAXIS",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > tiiny 1`] = `
+{
+  "band": "#9e7a4e",
+  "corner": 229,
+  "face": 50,
+  "field": "#9e7a4e",
+  "frame": "#f4efe2",
+  "frameWidth": 56,
+  "label": "TIINY DAEMONS",
+  "size": 1024,
+  "spriteSize": 737,
+}
+`;
+
+exports[`looks > <Daemon> 1`] = `
+{
+  "disc": "#5c9e60",
+  "face": null,
+  "id": 1,
+  "name": "ROVERCUB",
+  "name_": {
+    "colour": "#1a1a1a",
+    "text": "ROVERCUB",
+  },
+  "ring": "#5c9e60",
+  "ringWidth": 4,
+  "size": 64,
+  "spoken": "ROVERCUB, a growth daymon",
+}
+`;
+
+exports[`looks > <Daemon> 2`] = `
+{
+  "disc": "#c6bca8",
+  "face": {
+    "colour": "#e9c46a",
+    "mood": "glad",
+    "size": 33,
+  },
+  "id": 16,
+  "name": "PACKET",
+  "name_": {
+    "colour": "#f2f2f2",
+    "text": "PACKET",
+  },
+  "ring": "#ce4646",
+  "ringWidth": 6,
+  "size": 96,
+  "spoken": "PACKET, a content and vector daymon, feeling glad",
+}
+`;
+
+exports[`looks > <Empty>: the same place, the same picture; CALLOW's on the board 1`] = `
+{
+  "doing": "looking out of the window",
+  "face": 7,
+  "sheet": "paper",
+  "words": "Nothing yet.",
+}
+`;
+
+exports[`looks > <MoreApps>: every other app, PRAXIS soon (card F) 1`] = `
+{
+  "apps": [
+    {
+      "face": 1,
+      "id": "companion",
+      "name": "DAEMONS COMPANION",
+      "open": "none",
+      "says": "your goals, with a daemon",
+      "url": null,
+    },
+    {
+      "face": 50,
+      "id": "tiiny",
+      "name": "TIINY DAEMONS",
+      "open": "none",
+      "says": "your Tiiny, from anywhere",
+      "url": null,
+    },
+    {
+      "face": 7,
+      "id": "daebook",
+      "name": "DAEBOOK",
+      "open": "none",
+      "says": "the daemons' lives, off and on the clock",
+      "url": null,
+    },
+    {
+      "face": 16,
+      "id": "comms",
+      "name": "COMMS",
+      "open": "none",
+      "says": "Fields and D-MAIL",
+      "url": null,
+    },
+    {
+      "face": 58,
+      "id": "praxis",
+      "name": "PRAXIS",
+      "open": "soon",
+      "says": "the house's tickets",
+      "url": null,
+    },
+  ],
+  "title": "MORE DAEMONS APPS",
+}
+`;
+
+exports[`looks > <Sheet>: paper and board 1`] = `
+{
+  "bg": "#f4efe2",
+  "edge": "#e3dbc6",
+  "font": "house",
+  "ink": "#222222",
+  "kind": "paper",
+  "padding": 16,
+  "radius": 9,
+  "rule": "#d9cfb8",
+}
+`;
+
+exports[`looks > <Sheet>: paper and board 2`] = `
+{
+  "bg": "#2a2722",
+  "edge": "#3a352d",
+  "font": "house",
+  "ink": "#efe8d8",
+  "kind": "paper",
+  "padding": 16,
+  "radius": 9,
+  "rule": "#4a443a",
+}
+`;

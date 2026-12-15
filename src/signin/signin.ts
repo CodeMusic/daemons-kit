@@ -123,6 +123,24 @@ export class OneSignIn {
     else await this.store.remove();
   }
 
+  /** DELETE MY ACCOUNT (App Review 5.1.1(v); the user, 2026-12-15): a member's own account, with the password again. The site
+   *  deletes it and ends every app's token (daemons-eudaimonia POST /api/apps/delete-account); then the keychain lets them
+   *  go. A visitor's profile stays theirs. The site never deletes the lead's account from an app. */
+  async deleteAccount(password: string): Promise<void> {
+    const k = await this.kept(), token = k?.tokens[this.app];
+    if (!k || !token) throw new SignInRefused("Sign in first.", 401);
+    const r = await this.call(k.site, "/api/apps/delete-account", { password }, token);
+    if (r.status !== 200) throw new SignInRefused(String(r.body.error ?? `The site answered ${r.status}.`), r.status);
+    if (k.visitor) await this.store.set(JSON.stringify({ site: k.site, name: "", avatar: null, tokens: {}, visitor: k.visitor } satisfies Kept));
+    else await this.store.remove();
+  }
+
+  /** PRIVACY (App Review 5.1.1(i)): the site's own page, what it keeps and who to write to; null before a site is known */
+  async privacyUrl(): Promise<string | null> {
+    const k = await this.kept();
+    return k ? `${trimSite(k.site)}/privacy` : null;
+  }
+
   /** DAEBOOK's visitor (no account): kept beside the sign-in, so every app shows the same handle and avatar */
   async keepVisitor(site: string, v: Visitor): Promise<void> {
     const k = (await this.kept()) ?? { site: trimSite(site), name: "", avatar: null, tokens: {} };

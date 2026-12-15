@@ -28,6 +28,9 @@ import { OneSignIn, keychain } from "@daemons/kit/signin";
 const signin = new OneSignIn(keychain("TEAMID.com.codemusic.daemons"), fetch, "callow");
 ```
 
+From v0.2.0 the sign-in also holds what App Review asks of every app: `signin.deleteAccount(password)` (a member's own
+account, with the password again, App Review 5.1.1(v)) and `signin.privacyUrl()` (the site's `/privacy`, 5.1.1(i)).
+
 Each app lists the shared group in its entitlements (`app.json`):
 
 ```json

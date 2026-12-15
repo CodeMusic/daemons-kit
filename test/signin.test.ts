@@ -23,6 +23,13 @@ const site: Fetch = async (url, init) => {
     live.set(t, { name: was.name, app: body.app });
     return answer(200, { token: t, app: body.app });
   }
+  if (path === "/api/apps/delete-account") {
+    const was = bearer && live.get(bearer);
+    if (!was) return answer(401, { error: "Sign in from an app." });
+    if (body.password !== "right horse battery") return answer(401, { error: "That password doesn't match." });
+    for (const [t, v] of live) if (v.name === was.name) live.delete(t);
+    return answer(200, { ok: true });
+  }
   if (path === "/api/apps/signout") { if (bearer) live.delete(bearer); return answer(200, { ok: true }); }
   return answer(404, {});
 };
@@ -89,5 +96,20 @@ describe("one sign-in", () => {
     kept = "not json";
     expect(await new OneSignIn(store, site, "daebook").kept()).toBeNull();
     expect(kept).toBeNull();
+  });
+
+  test("DELETE MY ACCOUNT asks the password again, then the site and the keychain let every token go; a visitor stays", async () => {
+    const comms = new OneSignIn(store, site, "comms");
+    await expect(comms.deleteAccount("x")).rejects.toMatchObject({ status: 401 });
+    await comms.keepVisitor("https://site.example", { handle: "quiet-fern", avatar: null, token: "v1" });
+    await comms.signIn("https://site.example", "rowan", "right horse battery");
+    await new OneSignIn(store, site, "callow").useFound();
+    expect(await comms.privacyUrl()).toBe("https://site.example/privacy");
+    await expect(comms.deleteAccount("wrong")).rejects.toMatchObject({ message: "That password doesn't match." });
+    expect(JSON.parse(kept!).tokens.comms).toBeDefined();
+    await comms.deleteAccount("right horse battery");
+    expect(live.size).toBe(0);
+    expect(JSON.parse(kept!)).toMatchObject({ name: "", tokens: {}, visitor: { handle: "quiet-fern" } });
+    expect(calls.at(-1)).toBe("/api/apps/delete-account");
   });
 });

@@ -9,6 +9,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > ca
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "CALLOW SCHOOL",
+  "picture": "callow",
   "size": 1024,
   "spriteSize": 737,
 }
@@ -23,6 +24,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > co
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "COMMS",
+  "picture": null,
   "size": 1024,
   "spriteSize": 737,
 }
@@ -37,6 +39,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > co
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "DAEMONS COMPANION",
+  "picture": null,
   "size": 1024,
   "spriteSize": 737,
 }
@@ -51,6 +54,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > da
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "DAEBOOK",
+  "picture": null,
   "size": 1024,
   "spriteSize": 737,
 }
@@ -65,6 +69,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > pr
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "PRAXIS",
+  "picture": null,
   "size": 1024,
   "spriteSize": 737,
 }
@@ -79,6 +84,7 @@ exports[`looks > <AppIcon>: one frame, each app's daemon on its type colour > ti
   "frame": "#f4efe2",
   "frameWidth": 56,
   "label": "TIINY DAEMONS",
+  "picture": null,
   "size": 1024,
   "spriteSize": 737,
 }

@@ -53,24 +53,28 @@ export type SuiteApp = {
   store: string | null;
   /** PRAXIS waits for Redmine's cut-over (card F); the others are being built */
   soon: boolean;
+  /** an icon that is a picture of its own, not the face on its type colour (CALLOW: THE SCHOLAR at the board, 2026-12-20) */
+  picture?: boolean;
 };
 export const SUITE: readonly SuiteApp[] = [
   { id: "companion", name: "DAEMONS COMPANION", face: 1, says: "your goals, with a daemon", scheme: "daemons-companion://", store: null, soon: false },
   { id: "tiiny", name: "TIINY DAEMONS", face: 50, says: "your Tiiny, from anywhere", scheme: "tiiny-daemons://", store: null, soon: false },
   { id: "daebook", name: "DAEBOOK", face: 7, says: "the daemons' lives, off and on the clock", scheme: "daebook://", store: null, soon: false },
-  { id: "callow", name: "CALLOW SCHOOL", face: 255, says: "courses, taught the house way", scheme: "daemons-callow://", store: null, soon: false },
+  { id: "callow", name: "CALLOW SCHOOL", face: 255, says: "courses, taught the house way", scheme: "daemons-callow://", store: null, soon: false, picture: true },
   { id: "comms", name: "COMMS", face: 16, says: "Fields and D-MAIL", scheme: "daemons-comms://", store: null, soon: false },
   { id: "praxis", name: "PRAXIS", face: 58, says: "the house's tickets", scheme: "daemons-praxis://", store: null, soon: true },
 ];
 export const suiteApp = (id: AppId): SuiteApp => SUITE.find((a) => a.id === id)!;
 
 // ---- <AppIcon>: one frame for every app (DAEBOOK plan 7.3): the app's daemon on its type colour --------------------------
-export type IconLook = { size: number; corner: number; field: string; frame: string; frameWidth: number; face: number; spriteSize: number; band: string; label: string };
+export type IconLook = { size: number; corner: number; field: string; frame: string; frameWidth: number; face: number; spriteSize: number; band: string; label: string;
+                         /** the app's own picture fills the icon, frame and all (data/apps.ts), in place of face, field and band */ picture: AppId | null };
 export function iconLook(id: AppId, size = 1024): IconLook {
   const a = suiteApp(id), d = daemon(a.face)!;
   return {
     size, corner: Math.round(size * 0.2237), field: typeColour(d.types[0]), frame: "#f4efe2", frameWidth: Math.round(size * 0.055),
     face: a.face, spriteSize: Math.round(size * 0.72), band: typeColour(d.types[1] ?? d.types[0]), label: a.name,
+    picture: a.picture ? a.id : null,
   };
 }
 

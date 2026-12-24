@@ -10,7 +10,9 @@ export type DaemonLook = {
   /** what a screen reader says: through sayable(), so DAEMONS is said DAY-mons */
   spoken: string;
 };
-export function daemonLook(id: number, o: { size?: number; mood?: Mood | null; named?: boolean; scheme?: Scheme } = {}): DaemonLook | null {
+/** `feeling` is the word for how it feels, as the site sends it (T-831): only that is said aloud. A face is a reaction's, and
+ *  one serves several moods ("yikes" is afraid), so a face alone is drawn and never named. */
+export function daemonLook(id: number, o: { size?: number; mood?: Mood | null; feeling?: string | null; named?: boolean; scheme?: Scheme } = {}): DaemonLook | null {
   const d = daemon(id);
   if (!d) return null;
   const size = o.size ?? 64, [first, second] = d.types;
@@ -18,7 +20,7 @@ export function daemonLook(id: number, o: { size?: number; mood?: Mood | null; n
   return {
     id, name: d.name, size, disc: typeColour(first), ring: typeColour(second ?? first), ringWidth: Math.max(2, Math.round(size / 16)), face,
     name_: o.named === false ? null : { text: d.name, colour: (o.scheme ?? "light") === "light" ? "#1a1a1a" : "#f2f2f2" },
-    spoken: sayable(`${d.name}, a ${d.types.join(" and ").toLowerCase()} daemon${o.mood ? `, feeling ${FACES[o.mood].label}` : ""}`),
+    spoken: sayable(`${d.name}, a ${d.types.join(" and ").toLowerCase()} daemon${o.feeling ? `, feeling ${o.feeling}` : ""}`),
   };
 }
 

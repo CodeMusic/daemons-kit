@@ -8,6 +8,8 @@ describe("looks", () => {
     expect(daemonLook(1)).toMatchSnapshot();
     expect(daemonLook(16, { size: 96, mood: "glad", scheme: "dark" })).toMatchSnapshot();
     expect(daemonLook(7, { named: false, mood: "yikes" })?.name_).toBeNull();
+    expect(daemonLook(7, { mood: "yikes" })?.spoken).not.toMatch(/feeling/);
+    expect(daemonLook(7, { mood: "yikes", feeling: "afraid" })?.spoken).toMatch(/, feeling afraid$/);
     expect(daemonLook(100000)).toBeNull();
     for (const m of MOODS) expect(daemonLook(255, { mood: m })?.spoken).not.toMatch(/daemon/i);
   });

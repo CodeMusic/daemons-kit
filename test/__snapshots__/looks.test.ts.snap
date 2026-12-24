@@ -124,7 +124,7 @@ exports[`looks > <Daemon> 2`] = `
   "ring": "#ce4646",
   "ringWidth": 6,
   "size": 96,
-  "spoken": "PACKET, a content and vector daymon, feeling glad",
+  "spoken": "PACKET, a content and vector daymon",
 }
 `;
 

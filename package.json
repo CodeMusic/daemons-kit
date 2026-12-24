@@ -1,6 +1,6 @@
 {
   "name": "@daemons/kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "What every daemon app shares: the cast, the components, the icon frame and the one sign-in (DAEMONS apps plan, stage 1).",
   "repository": {

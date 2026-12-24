@@ -5,7 +5,7 @@ import type { Mood, Scheme } from "../cast";
 import { MoodFace } from "./MoodFace";
 import { daemonLook } from "./looks";
 
-export function Daemon(p: { id: number; size?: number; mood?: Mood | null; named?: boolean; scheme?: Scheme }) {
+export function Daemon(p: { id: number; size?: number; mood?: Mood | null; feeling?: string | null; named?: boolean; scheme?: Scheme }) {
   const l = daemonLook(p.id, p);
   const src = spriteOf(p.id);
   if (!l || src === null) return null;
